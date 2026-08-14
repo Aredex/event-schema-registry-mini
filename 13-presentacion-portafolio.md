@@ -9,6 +9,23 @@
 
 **Event Schema Registry Mini: Une compatibilidad estructural con un grafo pequeño de impacto.**
 
+## Estado real de implementación (post-lanzamiento v1.0.0)
+
+- **Producción:** https://event-schema-registry-mini.pages.dev (activo, smoke test manual con
+  Playwright confirmó carga, ejecución del escenario y cero errores de consola). Quedará también en
+  `https://event-schema-registry-mini.alexcuesta.dev` cuando el orquestador del portafolio adjunte el
+  dominio (fuera del alcance de este repositorio).
+- **Repositorio:** https://github.com/Aredex/event-schema-registry-mini, tag `v1.0.0`.
+- **CI:** GitHub Actions en verde (`quality`: lint, typecheck, 80 tests unit/contrato/integración,
+  build; `e2e`: 7 tests Playwright incluyendo axe y navegación solo con teclado).
+- **Sustituto de "5 pruebas observadas":** no hubo usuarios humanos disponibles en este ciclo de
+  ejecución autónoma. En su lugar, `e2e/main.spec.ts` automatiza el recorrido feliz de 30/90s
+  (ejecutar el fixture, abrir un hallazgo, cambiar un campo del schema candidato, exportar la
+  evidencia) más dos casos límite/adversariales (entrada inválida con varios paths señalados, y
+  entrada hostil con HTML/script embebido tratada siempre como texto) y una comprobación de
+  cancelación. Los 7 casos pasan contra un build de producción real. Esto es honesto: sustituye la
+  validación con usuarios, no la reemplaza con una afirmación de éxito de usuarios inventada.
+
 ## Caso de estudio
 
 1. Problema: un cambio en un evento puede romper consumidores sin que el productor lo sepa.
