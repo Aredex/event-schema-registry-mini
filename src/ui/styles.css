@@ -26,8 +26,7 @@
 
   --font-sans:
     'Iowan Old Style', 'Palatino Linotype', 'Georgia', system-ui, -apple-system, sans-serif;
-  --font-mono:
-    ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
 
   color-scheme: light;
 }
@@ -46,7 +45,12 @@ body {
   margin: 0;
   background: var(--color-canvas);
   color: var(--color-ink);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -210,6 +214,10 @@ textarea {
   align-items: start;
 }
 
+.workbench > * {
+  min-width: 0;
+}
+
 @media (max-width: 860px) {
   .workbench {
     grid-template-columns: 1fr;
@@ -261,6 +269,7 @@ fieldset {
   border-radius: var(--radius-control);
   padding: var(--space-3);
   margin: 0 0 var(--space-3);
+  min-width: 0;
 }
 
 legend {
@@ -306,11 +315,21 @@ legend {
 
 .schema-field {
   display: grid;
-  grid-template-columns: minmax(6rem, 1fr) auto auto minmax(6rem, 1.2fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1.2fr) auto;
   gap: var(--space-2);
   align-items: center;
   padding: var(--space-2) 0;
   border-bottom: 1px dashed var(--color-border);
+}
+
+.schema-field > span {
+  min-width: 0;
+}
+
+.schema-field select,
+.schema-field input[type='text'] {
+  width: 100%;
+  min-width: 0;
 }
 
 .schema-field:last-child {
